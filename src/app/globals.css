@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cocoa-950: #2a120c;
+  --color-cocoa-900: #3b1a12;
+  --color-cocoa-800: #4a2318;
+  --color-cocoa-700: #5e3123;
+  --color-cocoa-600: #6f4b42;
+  --color-rose-brand: #c95f86;
+  --color-rose-deep: #b24a71;
+  --color-blush-50: #fffafa;
+  --color-blush-100: #fdf3f4;
+  --color-blush-200: #f9e6e9;
+  --color-blush-300: #f4d6db;
+  --color-blush-400: #ecc1c8;
+
+  --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-variant-numeric: lining-nums;
+  @apply bg-blush-50 font-sans text-cocoa-900 antialiased;
+}
+
+@utility bg-silk {
+  background:
+    radial-gradient(120% 140% at 15% 0%, #7a3f2e 0%, transparent 55%),
+    radial-gradient(90% 120% at 85% 100%, #6a3426 0%, transparent 60%),
+    linear-gradient(115deg, #3b1a12 0%, #5e3123 35%, #3b1a12 60%, #4a2318 100%);
+}
+
+.range-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: transparent;
+  pointer-events: none;
+}
+
+.range-thumb::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  appearance: none;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  background: var(--color-rose-brand);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.range-thumb::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #fff;
+  border-radius: 9999px;
+  background: var(--color-rose-brand);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  cursor: pointer;
+  pointer-events: auto;
+}

@@ -1,0 +1,198 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Store {
+  id           String            @id @default(uuid())
+  name         String
+  currency     String            @default("NGN")
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+  members      StoreMember[]
+  categories   Category[]
+  products     Product[]
+  orders       Order[]
+  activityLogs AdminActivityLog[]
+}
+
+model User {
+  id        String            @id @default(uuid())
+  email     String            @unique
+  password  String            // bcrypt hashed
+  name      String?
+  role      String            @default("staff") // owner, manager, staff
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+  members   StoreMember[]
+  activityLogs AdminActivityLog[]
+}
+
+model StoreMember {
+  id        String   @id @default(uuid())
+  storeId   String
+  userId    String
+  role      String   // owner, manager, staff
+  createdAt DateTime @default(now())
+
+  store     Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user      User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([storeId, userId])
+}
+
+model Category {
+  id        String   @id @default(uuid())
+  storeId   String
+  name      String
+  slug      String
+  createdAt DateTime @default(now())
+
+  store     Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  products  Product[]
+
+  @@unique([storeId, slug])
+}
+
+model Product {
+  id          String                @id @default(uuid())
+  storeId     String
+  categoryId  String?
+  name        String
+  slug        String
+  description String?
+  price       Int                    // in kobo
+  quantity    Int                    @default(0)
+  status      String                @default("available") // available, reserved, sold, archived
+  createdAt   DateTime              @default(now())
+  updatedAt   DateTime              @updatedAt
+
+  store       Store                 @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  category    Category?             @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  images      ProductImage[]
+  reservations InventoryReservation[]
+  orderItems  OrderItem[]
+
+  @@unique([storeId, slug])
+}
+
+model ProductImage {
+  id         String   @id @default(uuid())
+  productId  String
+  imageUrl   String
+  storageKey String
+  sortOrder  Int      @default(0)
+  createdAt  DateTime @default(now())
+
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+}
+
+model Order {
+  id              String                @id @default(uuid())
+  storeId         String
+  orderNumber     String                @unique
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  deliveryAddress String
+  subtotal        Int
+  deliveryFee     Int                   @default(0)
+  total           Int
+  paymentStatus   String                @default("pending") // pending, paid, failed, refunded
+  orderStatus     String                @default("pending") // pending, processing, shipped, delivered, cancelled
+  createdAt       DateTime              @default(now())
+  updatedAt       DateTime              @updatedAt
+
+  store           Store                 @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  items           OrderItem[]
+  payments        Payment[]
+  reservations    InventoryReservation[]
+  delivery        Delivery?
+}
+
+model OrderItem {
+  id          String   @id @default(uuid())
+  orderId     String
+  productId   String?
+  productName String
+  unitPrice   Int
+  quantity    Int
+  createdAt   DateTime @default(now())
+
+  order       Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
+
+model Payment {
+  id        String    @id @default(uuid())
+  orderId   String
+  provider  String    @default("paystack")
+  reference String    @unique
+  amount    Int
+  currency  String    @default("NGN")
+  status    String    @default("pending") // pending, success, failed, refunded
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model InventoryReservation {
+  id        String   @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Int
+  expiresAt DateTime
+  status    String   @default("active") // active, confirmed, released
+  createdAt DateTime @default(now())
+
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@index([productId])
+  @@index([expiresAt])
+  @@index([status])
+}
+
+model Delivery {
+  id               String   @id @default(uuid())
+  orderId          String   @unique
+  deliveryMethod   String?
+  deliveryProvider String?
+  trackingNumber   String?
+  status           String   @default("pending") // pending, processing, shipped, delivered, cancelled
+  notes            String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  order            Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+}
+
+model AdminActivityLog {
+  id        String   @id @default(uuid())
+  storeId   String
+  userId    String
+  action    String
+  details   Json?
+  createdAt DateTime @default(now())
+
+  store     Store @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  user      User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model WebhookEvent {
+  id        String   @id @default(uuid())
+  provider  String
+  eventId   String
+  eventType String
+  processed Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@unique([provider, eventId], name: "provider_eventId")
+}
