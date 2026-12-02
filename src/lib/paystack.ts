@@ -34,6 +34,14 @@ export class PaystackService {
     if (!this.secretKey) {
       throw new Error('PAYSTACK_SECRET_KEY is not set')
     }
+    if (
+      !this.secretKey.startsWith('sk_test_') &&
+      !this.secretKey.startsWith('sk_live_')
+    ) {
+      throw new Error(
+        'PAYSTACK_SECRET_KEY has an invalid format (expected sk_test_... or sk_live_...)'
+      )
+    }
   }
 
   /**
@@ -41,10 +49,17 @@ export class PaystackService {
    */
   async initializeTransaction(params: {
     email: string
-    amount: number // in kobo
+    amount: number // in kobo (₦1 = 100 kobo)
     reference: string
     metadata?: any
+    callbackUrl?: string
   }): Promise<PaystackTransactionInitResponse> {
+    if (!params.amount || params.amount <= 0) {
+      throw new Error(
+        `Invalid amount for Paystack: ${params.amount}. Amount must be greater than 0 kobo.`
+      )
+    }
+
     const response = await fetch('https://api.paystack.co/transaction/initialize', {
       method: 'POST',
       headers: {
@@ -53,18 +68,21 @@ export class PaystackService {
       },
       body: JSON.stringify({
         email: params.email,
-        amount: params.amount,
+        amount: Math.round(params.amount),
+        currency: 'NGN',
         reference: params.reference,
+        callback_url: params.callbackUrl,
         metadata: params.metadata,
       }),
     })
 
+    const responseBody = await response.text()
+
     if (!response.ok) {
-      const error = await response.text()
-      throw new Error(`Paystack initialization failed: ${error}`)
+      throw new Error(`Paystack initialization failed: ${responseBody}`)
     }
 
-    return response.json()
+    return JSON.parse(responseBody)
   }
 
   /**

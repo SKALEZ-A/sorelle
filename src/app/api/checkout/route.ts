@@ -90,10 +90,16 @@ export async function POST(request: NextRequest) {
     }
 
     // Initialize Paystack transaction
+    // product.price is stored in NAIRA in the DB. Convert to KOBO for Paystack (₦1 = 100 kobo).
+    const amountInKobo = Math.round(total * 100)
+
+    const callbackUrl = `${process.env.NEXTAUTH_URL}/api/paystack/callback`
+
     const paystackResponse = await paystackService.initializeTransaction({
       email: customer_email,
-      amount: total, // in kobo
+      amount: amountInKobo,
       reference: order.orderNumber,
+      callbackUrl,
       metadata: {
         order_id: order.id,
         order_number: order.orderNumber,
