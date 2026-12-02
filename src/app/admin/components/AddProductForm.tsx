@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { createProduct } from "@/app/admin/actions"
 
 interface AddProductFormProps {
@@ -10,6 +10,7 @@ interface AddProductFormProps {
 export default function AddProductForm({ initialCategories }: AddProductFormProps) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  const formRef = useRef<HTMLFormElement>(null)
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -18,7 +19,9 @@ export default function AddProductForm({ initialCategories }: AddProductFormProp
     setError("")
     try {
       await createProduct(formData)
-      ;(e.currentTarget as HTMLFormElement).reset()
+      // Use a ref instead of e.currentTarget because revalidatePath in the
+      // server action re-renders the page and can detach the original form node.
+      formRef.current?.reset()
     } catch (err) {
       setError(err instanceof Error ? err.message : "Failed to create product")
     } finally {
@@ -27,7 +30,7 @@ export default function AddProductForm({ initialCategories }: AddProductFormProp
   }
 
   return (
-    <form onSubmit={handleSubmit} className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
+    <form ref={formRef} onSubmit={handleSubmit} className="bg-white border border-gray-200 rounded-xl p-6 space-y-4">
       <h3 className="font-semibold text-gray-900">Add Product</h3>
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="col-span-2">
