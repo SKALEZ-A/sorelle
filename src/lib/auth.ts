@@ -82,4 +82,8 @@ export const authConfig: NextAuthConfig = {
     },
   },
   secret: process.env.NEXTAUTH_SECRET,
+  // Trust the production host so NextAuth accepts requests to sorelle.tech.
+  // Required in production when AUTH_URL is not set (NextAuth only auto-enables
+  // trustHost when AUTH_URL is present, not NEXTAUTH_URL).
+  trustHost: true,
 }

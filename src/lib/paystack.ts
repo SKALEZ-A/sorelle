@@ -107,4 +107,10 @@ export class PaystackService {
   }
 }
 
-export const paystackService = new PaystackService()
+export const paystackService = new Proxy({} as PaystackService, {
+  get(_target, property) {
+    const service = new PaystackService()
+    const value = Reflect.get(service, property, service)
+    return typeof value === 'function' ? value.bind(service) : value
+  },
+})
