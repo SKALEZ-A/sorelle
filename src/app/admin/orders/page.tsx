@@ -16,7 +16,8 @@ export default async function OrdersPage() {
       <p className="text-gray-600">View and update customer orders.</p>
 
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-        <table className="w-full text-left">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left">
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50">
               <th className="px-4 py-3 text-sm font-semibold text-gray-700">Order #</th>
@@ -52,6 +53,7 @@ export default async function OrdersPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )

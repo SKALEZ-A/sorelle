@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/Button";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/ui/Reveal";
 import { siteConfig } from "@/lib/site";
 
 export function Hero() {
@@ -13,14 +14,14 @@ export function Hero() {
           fill
           priority
           sizes="(min-width: 768px) 62vw, 100vw"
-          className="object-cover object-[60%_20%]"
+          className="object-cover object-[60%_20%] hero-float"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-blush-200 via-blush-200/40 to-transparent md:via-blush-200/0 md:via-25%" />
         <div className="absolute inset-0 bg-blush-200/70 md:hidden" />
       </div>
 
       <div className="relative mx-auto flex min-h-[30rem] max-w-7xl items-center px-5 py-16 sm:px-8 md:min-h-[34rem] lg:min-h-[38rem]">
-        <div className="max-w-md lg:max-w-lg">
+        <Reveal variant="fade-up" delay={50} className="max-w-md lg:max-w-lg">
           <Eyebrow>Welcome to Sorelle</Eyebrow>
           <h1 className="mt-5 font-serif text-5xl leading-[1.1] text-cocoa-900 lg:text-6xl">
             Fashion &amp; Beauty
@@ -35,16 +36,16 @@ export function Hero() {
           <ButtonLink href="/shop" className="mt-8">
             Shop Now
           </ButtonLink>
-        </div>
+        </Reveal>
 
-        <p className="absolute right-8 top-14 hidden max-w-[11rem] rotate-[-8deg] text-right font-script text-3xl leading-snug text-cocoa-800 lg:block xl:right-16">
+        <Reveal variant="fade-up" delay={250} className="absolute right-8 top-14 hidden max-w-[11rem] rotate-[-8deg] text-right font-script text-3xl leading-snug text-cocoa-800 lg:block xl:right-16">
           {siteConfig.slogan.split(". ").map((line) => (
             <span key={line} className="block">
               {line.replace(/\.$/, "")}.
             </span>
           ))}
           <span className="text-rose-brand">♡</span>
-        </p>
+        </Reveal>
       </div>
     </section>
   );

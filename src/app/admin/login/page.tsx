@@ -83,10 +83,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <p className="mt-8 text-center text-sm text-gray-600">
-          Default credentials:<br />
-          <span className="font-mono text-xs text-gray-400">admin@sorelle.com / admin123</span>
-        </p>
       </div>
     </div>
   )

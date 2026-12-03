@@ -19,7 +19,7 @@ export default async function ProductsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-gray-900">Products</h1>
           <p className="text-gray-600">Manage your store catalog.</p>
@@ -28,7 +28,8 @@ export default async function ProductsPage() {
       </div>
 
       <div className="bg-white border border-gray-200 rounded-xl overflow-hidden">
-        <table className="w-full text-left">
+        <div className="overflow-x-auto">
+          <table className="w-full text-left">
           <thead>
             <tr className="border-b border-gray-200 bg-gray-50">
               <th className="px-4 py-3 text-sm font-semibold text-gray-700">Product</th>
@@ -82,6 +83,7 @@ export default async function ProductsPage() {
             )}
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   )

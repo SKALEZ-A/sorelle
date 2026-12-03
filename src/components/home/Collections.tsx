@@ -3,32 +3,38 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
+import { Reveal } from "@/components/ui/Reveal";
 import { collections } from "@/lib/site";
 
 export function Collections() {
   return (
     <section className="py-16 sm:py-20">
       <Container>
-        <div className="flex items-end justify-between gap-4">
-          <div>
-            <Eyebrow>Shop our collections</Eyebrow>
-            <h2 className="mt-3 font-serif text-3xl text-cocoa-900 sm:text-4xl">Style Your Story</h2>
+        <Reveal variant="fade-up">
+          <div className="flex items-end justify-between gap-4">
+            <div>
+              <Eyebrow>Shop our collections</Eyebrow>
+              <h2 className="mt-3 font-serif text-3xl text-cocoa-900 sm:text-4xl">
+                Style Your Story
+              </h2>
+            </div>
+            <Link
+              href="/shop"
+              className="group flex shrink-0 items-center gap-2 text-sm text-cocoa-700 hover:text-rose-brand"
+            >
+              View All
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
+            </Link>
           </div>
-          <Link
-            href="/shop"
-            className="group flex shrink-0 items-center gap-2 text-sm text-cocoa-700 hover:text-rose-brand"
-          >
-            View All
-            <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
-          </Link>
-        </div>
+        </Reveal>
 
         <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {collections.map((category) => (
+          {collections.map((category, index) => (
             <Link
               key={category.href}
               href={category.href}
-              className="group relative aspect-[6/5] overflow-hidden rounded-xl bg-blush-300 sm:rounded-2xl"
+              className={`group relative aspect-[6/5] overflow-hidden rounded-xl bg-blush-300 sm:rounded-2xl reveal fade-up`}
+              style={{ animationDelay: `${index * 100}ms` }}
             >
               <Image
                 src={category.image}

@@ -68,3 +68,116 @@ body {
   cursor: pointer;
   pointer-events: auto;
 }
+
+/* ===== Scroll reveal animations ===== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes zoomIn {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.05);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.reveal-active {
+  opacity: 1;
+}
+
+.reveal.fade-up.reveal-active {
+  animation: fadeInUp 0.75s ease-out forwards;
+}
+
+.reveal.fade-in.reveal-active {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.reveal.slide-left.reveal-active {
+  animation: slideInLeft 0.75s ease-out forwards;
+}
+
+.reveal.slide-right.reveal-active {
+  animation: slideInRight 0.75s ease-out forwards;
+}
+
+.reveal.zoom-in.reveal-active {
+  animation: zoomIn 0.6s ease-out forwards;
+}
+
+.icon-bounce:hover {
+  animation: pulseSoft 0.6s ease-in-out;
+}
+
+/* Hero image subtle float */
+@keyframes floatHero {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+.hero-float {
+  animation: floatHero 6s ease-in-out infinite;
+}

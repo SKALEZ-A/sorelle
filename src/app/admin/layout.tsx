@@ -22,7 +22,9 @@ const navItems = [
 ]
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const [collapsed, setCollapsed] = useState(false)
+  // Sidebar starts closed (mobile-safe). On desktop (lg+) the `lg:` utilities
+  // below force it open, so it is visible by default on large screens.
+  const [collapsed, setCollapsed] = useState(true)
   const pathname = usePathname()
 
   // On the login page, render children full-width without the sidebar shell.
@@ -38,13 +40,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         <aside
           className={`fixed inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transition-all duration-300 ${
             collapsed ? "-translate-x-full" : "translate-x-0"
-          }`}
+          } lg:translate-x-0`}
         >
           <div className="flex h-16 items-center justify-between px-4 border-b border-gray-200">
             <h1 className="font-bold text-gray-900 italic tracking-tight">SORELLE</h1>
             <button
               onClick={() => setCollapsed(!collapsed)}
-              className="p-2 rounded-md text-gray-500 hover:bg-gray-100"
+              className="p-2 rounded-md text-gray-500 hover:bg-gray-100 lg:hidden"
             >
               {collapsed ? <ChevronRight size={20} /> : <X size={20} />}
             </button>
@@ -80,7 +82,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </aside>
       )}
 
-      <div className={`flex-1 transition-all duration-300 ${isLogin || collapsed ? "ml-0" : "ml-64"}`}>
+      <div className={`flex-1 transition-all duration-300 ${isLogin ? "ml-0" : "ml-0 lg:ml-64"}`}>
         {!isLogin && (
           <header className="h-16 border-b border-gray-200 bg-white flex items-center justify-between px-6">
             <div className="flex items-center gap-3">
@@ -97,7 +99,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             </div>
           </header>
         )}
-        <main className="p-6">{children}</main>
+        <main className="p-4 sm:p-6">{children}</main>
       </div>
     </div>
   )
