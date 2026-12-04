@@ -29,12 +29,11 @@ export function Collections() {
         </Reveal>
 
         <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-          {collections.map((category, index) => (
+          {collections.map((category) => (
             <Link
               key={category.href}
               href={category.href}
-              className={`group relative aspect-[6/5] overflow-hidden rounded-xl bg-blush-300 sm:rounded-2xl reveal fade-up`}
-              style={{ animationDelay: `${index * 100}ms` }}
+              className="group relative aspect-[6/5] overflow-hidden rounded-xl bg-blush-300 sm:rounded-2xl"
             >
               <Image
                 src={category.image}

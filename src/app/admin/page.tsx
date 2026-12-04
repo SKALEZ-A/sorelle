@@ -26,7 +26,7 @@ export default async function DashboardPage() {
   const pendingOrders = orders.filter((o) => o.orderStatus === "pending").length
 
   return (
-    <div className="space-y-6">
+    <div className="max-w-7xl mx-auto space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
         <p className="text-gray-600">

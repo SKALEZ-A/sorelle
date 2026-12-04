@@ -16,12 +16,8 @@ export function FeaturesBar() {
       <Container>
         <Reveal variant="fade-up">
           <ul className="grid grid-cols-2 gap-y-6 py-8 sm:grid-cols-3 lg:grid-cols-5 lg:divide-x lg:divide-blush-300">
-            {features.map(({ Icon, title, subtitle }, index) => (
-              <li
-                key={title}
-                className={`reveal fade-up flex flex-col items-center gap-2 text-center last:col-span-2 sm:last:col-span-1`}
-                style={{ animationDelay: `${index * 90}ms` }}
-              >
+            {features.map(({ Icon, title, subtitle }) => (
+              <li key={title} className="flex flex-col items-center gap-2 text-center last:col-span-2 sm:last:col-span-1">
                 <Icon className={`size-6 text-cocoa-800 stroke-1 icon-bounce`} strokeWidth={1.4} />
                 <p className="text-xs leading-snug text-cocoa-800 sm:text-sm">
                   {title}

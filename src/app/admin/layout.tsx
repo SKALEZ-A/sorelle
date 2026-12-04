@@ -82,24 +82,30 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
         </aside>
       )}
 
-      <div className={`flex-1 transition-all duration-300 ${isLogin ? "ml-0" : "ml-0 lg:ml-64"}`}>
+      <div className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${isLogin ? "ml-0" : "ml-0 lg:ml-64"}`}>
         {!isLogin && (
-          <header className="h-16 border-b border-gray-200 bg-white flex items-center justify-between px-6">
-            <div className="flex items-center gap-3">
-              <button
-                onClick={() => setCollapsed(!collapsed)}
-                className="p-2 rounded-md text-gray-500 hover:bg-gray-100 lg:hidden"
-              >
-                <Menu size={20} />
-              </button>
-              <h2 className="text-lg font-semibold text-gray-800">{pageTitle(pathname)}</h2>
-            </div>
-            <div className="flex items-center gap-4">
-              <span className="hidden sm:block text-sm text-gray-600">Store Owner</span>
-            </div>
-          </header>
+          <>
+            <header className="h-16 border-b border-gray-200 bg-white flex items-center justify-between px-6 sticky top-0 z-20">
+              <div className="flex items-center gap-3 min-w-0">
+                <button
+                  onClick={() => setCollapsed(!collapsed)}
+                  className="p-2 rounded-md text-gray-500 hover:bg-gray-100 lg:hidden shrink-0"
+                >
+                  <Menu size={20} />
+                </button>
+                <h2 className="text-lg font-semibold text-gray-800 truncate min-w-0">{pageTitle(pathname)}</h2>
+              </div>
+              <div className="flex items-center gap-4 shrink-0">
+                <span className="hidden sm:block text-sm text-gray-600">Store Owner</span>
+              </div>
+            </header>
+            <footer className="border-t border-gray-200 bg-white px-6 py-3 flex items-center justify-between text-xs text-gray-500 shrink-0">
+              <span className="font-medium text-gray-700 truncate">SORELLE Admin</span>
+              <span className="text-gray-400">{new Date().getFullYear()}</span>
+            </footer>
+          </>
         )}
-        <main className="p-4 sm:p-6">{children}</main>
+        <main className={`flex-1 overflow-y-auto min-w-0 p-4 sm:p-6 ${isLogin ? "p-0" : ""}`}>{children}</main>
       </div>
     </div>
   )

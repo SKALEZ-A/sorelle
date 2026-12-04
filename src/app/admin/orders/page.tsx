@@ -11,7 +11,7 @@ export default async function OrdersPage() {
   })
 
   return (
-    <div className="space-y-4">
+    <div className="max-w-7xl mx-auto space-y-4">
       <h1 className="text-2xl font-bold text-gray-900">Orders</h1>
       <p className="text-gray-600">View and update customer orders.</p>
 

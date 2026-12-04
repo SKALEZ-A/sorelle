@@ -29,19 +29,17 @@ export function WhyUs() {
           </div>
         </Reveal>
 
+      <Reveal variant="fade-up">
         <ul className="grid grid-cols-2 gap-y-10 sm:grid-cols-4 sm:divide-x sm:divide-blush-300 lg:border-l lg:border-blush-300">
-          {reasons.map(({ Icon, title, body }, index) => (
-            <li
-              key={title}
-              className={`flex flex-col items-center px-4 text-center reveal fade-up`}
-              style={{ animationDelay: `${index * 110}ms` }}
-            >
+          {reasons.map(({ Icon, title, body }) => (
+            <li key={title} className="flex flex-col items-center px-4 text-center">
               <Icon className={`size-7 text-rose-brand stroke-1 icon-bounce`} strokeWidth={1.3} />
               <h3 className="mt-4 text-sm font-medium text-cocoa-900">{title}</h3>
               <p className="mt-2 text-xs leading-relaxed text-cocoa-600">{body}</p>
             </li>
           ))}
         </ul>
+      </Reveal>
       </Container>
     </section>
   );
